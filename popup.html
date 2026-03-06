@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>TextGlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #16161a;
+      --border:  #252530;
+      --accent:  #c8ff00;
+      --text:    #e2e2ee;
+      --muted:   #606075;
+      --r:       8px;
+    }
+    [data-theme="light"] {
+      --bg:      #f5f5f7;
+      --surface: #ffffff;
+      --border:  #e0e0e8;
+      --accent:  #5b21b6;
+      --text:    #1a1a2e;
+      --muted:   #888899;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      width:340px;
+      font-family:'DM Mono',monospace;
+      background:var(--bg);
+      color:var(--text);
+      font-size:13px;
+    }
+
+    /* header */
+    .hd{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 16px;border-bottom:1px solid var(--border);
+      background:var(--surface);
+    }
+    .logo{display:flex;align-items:center;gap:9px}
+    .lm{
+      width:28px;height:28px;border-radius:7px;
+      background:var(--accent);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Syne',sans-serif;font-weight:800;font-size:12px;
+      color:var(--bg);
+    }
+    .lt{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+
+    /* toggle */
+    .tog{position:relative;width:40px;height:22px;cursor:pointer}
+    .tog input{display:none}
+    .tog-tr{position:absolute;inset:0;border-radius:99px;background:var(--muted);transition:background .22s}
+    .tog-th{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .22s}
+    .tog input:checked~.tog-tr{background:var(--accent)}
+    .tog input:checked~.tog-th{left:21px}
+    [data-theme="light"] .tog input:checked~.tog-th{background:var(--bg)}
+
+    /* status */
+    .st{
+      display:flex;align-items:center;gap:6px;
+      padding:7px 16px;background:var(--bg);
+      border-bottom:1px solid var(--border);
+      font-size:11px;color:var(--muted);
+    }
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);transition:background .3s}
+    .dot.off{background:var(--muted)}
+
+    /* list */
+    .list{max-height:300px;overflow-y:auto}
+    .list::-webkit-scrollbar{width:3px}
+    .list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+    .cb{border-bottom:1px solid var(--border)}
+    .ch{
+      display:flex;align-items:center;gap:8px;
+      padding:9px 16px;cursor:pointer;
+      background:var(--surface);transition:background .12s;
+      user-select:none;
+    }
+    .ch:hover{background:var(--bg)}
+    .cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .cname{flex:1;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+    .cbadge{
+      font-size:10px;background:var(--border);color:var(--muted);
+      padding:2px 7px;border-radius:99px;
+    }
+    .carr{color:var(--muted);font-size:10px;transition:transform .18s}
+    .carr.open{transform:rotate(90deg)}
+
+    .ci{max-height:0;overflow:hidden;transition:max-height .22s ease}
+    .ci.open{max-height:600px}
+
+    .hr{
+      display:flex;align-items:center;gap:10px;
+      padding:8px 16px;border-top:1px solid var(--border);
+      transition:background .12s;
+    }
+    .hr:hover{background:var(--surface)}
+    .chip{
+      padding:3px 9px;border-radius:4px;border:1px solid;
+      font-size:12px;font-weight:500;white-space:nowrap;flex-shrink:0;
+    }
+    .hlb{font-size:11px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+    /* empty */
+    .empty{padding:36px 16px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+
+    /* footer */
+    .ft{
+      padding:12px 16px;border-top:1px solid var(--border);
+      background:var(--surface);
+    }
+    .ftbtn{
+      width:100%;padding:8px;border:1px solid var(--border);border-radius:var(--r);
+      background:transparent;color:var(--text);font-family:'DM Mono',monospace;
+      font-size:12px;cursor:pointer;transition:background .15s;
+    }
+    .ftbtn:hover{background:var(--border)}
+  </style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="logo">
+    <div class="lm">TG</div>
+    <span class="lt">TextGlow</span>
+  </div>
+  <label class="tog">
+    <input type="checkbox" id="tog" checked>
+    <div class="tog-tr"></div>
+    <div class="tog-th"></div>
+  </label>
+</div>
+
+<div class="st">
+  <div class="dot" id="dot"></div>
+  <span id="stTxt">Destaques ativos</span>
+</div>
+
+<div class="list" id="list"><div class="empty">carregando…</div></div>
+
+<div class="ft">
+  <button class="ftbtn" id="cfgBtn">⚙ Abrir configurações</button>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

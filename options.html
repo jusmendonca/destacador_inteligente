@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextGlow — Configurações</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ═══ TOKENS ════════════════════════════════════════════════════════════════ */
+:root {
+  --bg:       #0b0b0d;
+  --surface:  #111116;
+  --card:     #17171e;
+  --border:   #22222c;
+  --border2:  #2e2e3c;
+  --accent:   #c8ff00;
+  --acc-dim:  rgba(200,255,0,.1);
+  --acc-glow: rgba(200,255,0,.25);
+  --red:      #f87171;
+  --green:    #4ade80;
+  --text:     #dddde8;
+  --muted:    #5a5a72;
+  --muted2:   #33333f;
+  --r:        10px;
+  --mono:     'DM Mono', monospace;
+  --disp:     'Syne', sans-serif;
+  --trans:    all .2s ease;
+}
+[data-theme="light"] {
+  --bg:       #f0f0f5;
+  --surface:  #ffffff;
+  --card:     #f8f8fc;
+  --border:   #dcdce8;
+  --border2:  #c8c8d8;
+  --accent:   #6d28d9;
+  --acc-dim:  rgba(109,40,217,.08);
+  --acc-glow: rgba(109,40,217,.2);
+  --red:      #dc2626;
+  --green:    #16a34a;
+  --text:     #1a1a2e;
+  --muted:    #7070888;
+  --muted2:   #e0e0ea;
+}
+
+/* ═══ RESET ═════════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh;font-size:13px;line-height:1.55}
+button,input,select,textarea{font-family:inherit}
+
+/* ═══ LAYOUT ════════════════════════════════════════════════════════════════ */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+
+/* ═══ SIDEBAR ═══════════════════════════════════════════════════════════════ */
+.sb{
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.sb-logo{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
+.lm{
+  width:38px;height:38px;border-radius:9px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:800;font-size:15px;color:var(--bg);
+  letter-spacing:-1px;margin-bottom:9px;
+}
+[data-theme="light"] .lm{color:#fff}
+.lt{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.3px}
+.ls{font-size:10px;color:var(--muted);letter-spacing:.5px;margin-top:2px}
+
+.sb-nav{padding:10px 10px;flex:1}
+.nav-sep{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;padding:8px 8px 4px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;
+  cursor:pointer;color:var(--muted);font-size:12px;transition:var(--trans);
+  border:1px solid transparent;margin-bottom:2px;
+}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.active{background:var(--acc-dim);color:var(--accent);border-color:rgba(200,255,0,.15)}
+[data-theme="light"] .nav-item.active{border-color:rgba(109,40,217,.15)}
+.nav-icon{width:16px;text-align:center;font-size:13px}
+
+/* ═══ MAIN ══════════════════════════════════════════════════════════════════ */
+.main{display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:14px 28px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:20;gap:12px;
+}
+.pg-title{font-family:var(--disp);font-weight:700;font-size:15px}
+.content{flex:1;padding:24px 28px;overflow-y:auto}
+
+/* ═══ TABS ══════════════════════════════════════════════════════════════════ */
+.tab{display:none}.tab.active{display:block}
+
+/* ═══ CARD ══════════════════════════════════════════════════════════════════ */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  overflow:hidden;margin-bottom:18px;
+}
+.card-hd{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.card-title{font-family:var(--disp);font-weight:600;font-size:13px}
+.card-body{padding:18px}
+
+/* ═══ BUTTONS ═══════════════════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border2);
+  font-size:12px;font-weight:500;cursor:pointer;transition:var(--trans);white-space:nowrap;
+  background:transparent;color:var(--text);
+}
+.btn:hover{background:var(--border);border-color:var(--border2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-pri{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.btn-pri:hover{filter:brightness(1.1);box-shadow:0 0 14px var(--acc-glow)}
+[data-theme="light"] .btn-pri{color:#fff}
+.btn-danger{color:var(--red);border-color:rgba(248,113,113,.3)}
+.btn-danger:hover{background:rgba(248,113,113,.1);border-color:var(--red)}
+.btn-sm{padding:4px 9px;font-size:11px;border-radius:6px}
+.btn-icon{padding:5px 7px;border-radius:6px;line-height:1}
+
+/* ═══ FORM ══════════════════════════════════════════════════════════════════ */
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px}
+.inp{
+  background:var(--bg);border:1px solid var(--border2);border-radius:8px;
+  color:var(--text);font-family:var(--mono);font-size:13px;
+  padding:9px 11px;transition:var(--trans);width:100%;
+}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--acc-dim)}
+.inp::placeholder{color:var(--muted2)}
+.inp-err{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(248,113,113,.1)!important}
+
+/* ═══ COLOR PALETTE ══════════════════════════════════════════════════════════
+   Instead of 3 hex inputs, show a curated set of preset "styles" (pairs of
+   text + bg + border) and one "custom" option that opens a single color picker
+   for the text color (bg/border auto-derived).
+══════════════════════════════════════════════════════════════════════════════ */
+.palette-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px}
+
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+
+.pal-opt{
+  position:relative;cursor:pointer;
+  width:36px;height:36px;border-radius:8px;
+  border:2px solid transparent;transition:var(--trans);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;
+}
+.pal-opt:hover{transform:scale(1.1)}
+.pal-opt.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--acc-glow)}
+.pal-opt input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+
+/* custom swatch */
+.pal-custom{
+  position:relative;cursor:pointer;
+  width:36px;height:36px;border-radius:8px;
+  border:2px dashed var(--border2);transition:var(--trans);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:16px;overflow:hidden;
+}
+.pal-custom:hover{border-color:var(--accent);color:var(--accent)}
+.pal-custom.selected{border-color:var(--accent);border-style:solid}
+.pal-custom input[type=color]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+}
+
+/* preview */
+.preview-wrap{
+  background:var(--bg);border:1px solid var(--border2);border-radius:8px;
+  padding:14px;text-align:center;margin-bottom:14px;
+}
+.preview-note{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.preview-chip{
+  display:inline-block;padding:5px 14px;border-radius:5px;border:1px solid;
+  font-weight:500;font-size:14px;transition:var(--trans);
+}
+
+.form-actions{display:flex;gap:8px;padding-top:2px}
+
+/* ═══ CATEGORY LIST ══════════════════════════════════════════════════════════ */
+.cat-list{display:flex;flex-direction:column;gap:10px}
+
+.cat-block{border:1px solid var(--border);border-radius:11px;overflow:hidden}
+
+.cat-hd{
+  display:flex;align-items:center;gap:9px;
+  padding:11px 14px;background:var(--surface);
+  cursor:pointer;user-select:none;transition:background .12s;
+}
+.cat-hd:hover{background:var(--card)}
+.cat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.cat-name-wrap{flex:1;display:flex;align-items:center;gap:6px}
+.cat-name-text{font-size:12px;letter-spacing:.3px;text-transform:capitalize}
+.cat-rename-btn{
+  opacity:0;font-size:11px;color:var(--muted);background:none;border:none;
+  cursor:pointer;padding:2px 5px;border-radius:4px;transition:var(--trans);
+  pointer-events:none;
+}
+.cat-hd:hover .cat-rename-btn{opacity:1;pointer-events:auto}
+.cat-rename-btn:hover{background:var(--border);color:var(--text)}
+.cat-badge{font-size:10px;background:var(--border2);color:var(--muted);padding:2px 7px;border-radius:99px}
+.cat-del-btn{opacity:0;pointer-events:none;transition:var(--trans)}
+.cat-hd:hover .cat-del-btn{opacity:1;pointer-events:auto}
+.cat-arrow{color:var(--muted);font-size:10px;transition:transform .18s}
+.cat-arrow.open{transform:rotate(90deg)}
+
+/* inline rename input */
+.cat-rename-input{
+  background:var(--bg);border:1px solid var(--accent);border-radius:6px;
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:3px 8px;width:120px;outline:none;
+}
+
+.cat-items{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.cat-items.open{max-height:3000px}
+
+.hl-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border-top:1px solid var(--border);
+  transition:background .12s;
+}
+.hl-row:hover{background:var(--card)}
+.hl-chip{padding:4px 11px;border-radius:5px;border:1px solid;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.hl-text{flex:1;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-actions{display:flex;gap:5px;flex-shrink:0}
+
+/* ═══ SETTINGS ══════════════════════════════════════════════════════════════ */
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px;border-bottom:1px solid var(--border);gap:16px;
+}
+.set-row:last-child{border-bottom:none}
+.set-info h4{font-size:13px;font-weight:500;margin-bottom:3px}
+.set-info p{font-size:11px;color:var(--muted)}
+
+/* toggle switch */
+.sw{position:relative;width:42px;height:23px;flex-shrink:0;cursor:pointer}
+.sw input{display:none}
+.sw-tr{position:absolute;inset:0;border-radius:99px;background:var(--muted2);transition:background .2s}
+.sw-th{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:left .2s}
+.sw input:checked~.sw-tr{background:var(--accent)}
+.sw input:checked~.sw-th{left:22px;background:var(--bg)}
+[data-theme="light"] .sw input:checked~.sw-th{background:#fff}
+
+/* theme switcher */
+.theme-switch{display:flex;gap:8px}
+.th-opt{
+  display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;
+  border:1px solid var(--border2);cursor:pointer;font-size:12px;
+  transition:var(--trans);background:transparent;color:var(--muted);
+}
+.th-opt:hover{background:var(--card);color:var(--text)}
+.th-opt.active{border-color:var(--accent);color:var(--accent);background:var(--acc-dim)}
+
+/* ═══ IMPORT/EXPORT ═════════════════════════════════════════════════════════ */
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.io-card{
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  padding:18px;display:flex;flex-direction:column;gap:10px;
+}
+.io-title{font-family:var(--disp);font-weight:600;font-size:13px}
+.io-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.io-actions{display:flex;flex-direction:column;gap:7px}
+
+/* ═══ DANGER ZONE ═══════════════════════════════════════════════════════════ */
+.danger-zone{
+  border:1px solid rgba(248,113,113,.2);border-radius:11px;padding:18px;margin-top:18px;
+}
+.danger-zone h4{font-family:var(--disp);font-size:13px;color:var(--red);margin-bottom:6px}
+.danger-zone p{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+
+/* ═══ EMPTY STATE ════════════════════════════════════════════════════════════ */
+.empty-state{text-align:center;padding:44px 20px}
+.empty-icon{font-size:36px;opacity:.2;margin-bottom:12px}
+.empty-state h3{font-family:var(--disp);font-size:14px;color:var(--muted);margin-bottom:5px}
+.empty-state p{font-size:11px;color:var(--muted)}
+
+/* ═══ TOAST ══════════════════════════════════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:22px;right:22px;
+  background:var(--card);border:1px solid var(--border2);border-radius:10px;
+  padding:11px 18px;display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:12px;
+  opacity:0;transform:translateY(10px);transition:var(--trans);
+  pointer-events:none;z-index:999;max-width:320px;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast.success{border-left:3px solid var(--green)}
+#toast.error{border-left:3px solid var(--red)}
+
+/* ═══ MODAL ══════════════════════════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--card);border:1px solid var(--border2);border-radius:14px;
+  padding:24px;width:360px;max-width:90vw;
+  transform:translateY(16px);transition:transform .2s;
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal h3{font-family:var(--disp);font-size:15px;margin-bottom:6px}
+.modal p{font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.modal .field{margin-bottom:14px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* ═══ REGEX TOGGLE ══════════════════════════════════════════════════════════ */
+.rx-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;color:var(--muted);user-select:none;margin-bottom:14px}
+.rx-toggle input{display:none}
+.rx-track{width:30px;height:16px;border-radius:99px;background:var(--muted2);position:relative;flex-shrink:0;transition:background .2s}
+.rx-toggle input:checked+.rx-track{background:var(--accent)}
+.rx-thumb{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--muted);transition:left .2s,background .2s}
+.rx-toggle input:checked+.rx-track .rx-thumb{left:16px;background:var(--bg)}
+[data-theme="light"] .rx-toggle input:checked+.rx-track .rx-thumb{background:#fff}
+.rx-hint{font-size:10px;color:var(--muted);margin-bottom:14px;display:none}
+.rx-hint.show{display:block}
+
+/* ═══ BADGE RX ══════════════════════════════════════════════════════════════ */
+.hl-badge-rx{font-size:9px;background:var(--acc-dim);color:var(--accent);border:1px solid rgba(200,255,0,.2);padding:1px 5px;border-radius:4px;letter-spacing:.5px;font-weight:600;flex-shrink:0}
+[data-theme="light"] .hl-badge-rx{background:rgba(109,40,217,.08);color:var(--accent);border-color:rgba(109,40,217,.15)}
+
+/* ═══ SCROLL ═════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- ── SIDEBAR ───────────────────────────────────────────────────────────── -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="lm">TG</div>
+    <div class="lt">TextGlow</div>
+    <div class="ls">v2.1 — Destacador Inteligente</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-sep">Menu</div>
+    <div class="nav-item active" data-tab="highlights"><span class="nav-icon">✦</span>Destaques</div>
+    <div class="nav-item" data-tab="settings"><span class="nav-icon">⚙</span>Configurações</div>
+    <div class="nav-item" data-tab="importexport"><span class="nav-icon">⇅</span>Importar / Exportar</div>
+  </nav>
+</aside>
+
+<!-- ── MAIN ──────────────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <div class="topbar">
+    <span class="pg-title" id="pgTitle">Destaques</span>
+    <div style="display:flex;gap:8px" id="topActions"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ─ Destaques ───────────────────────────────────────────────────────── -->
+    <div class="tab active" id="tab-highlights">
+
+      <!-- Adicionar -->
+      <div class="card" id="addCard">
+        <div class="card-hd"><span class="card-title">+ Novo destaque</span></div>
+        <div class="card-body">
+          <div class="form-2">
+            <div class="field">
+              <label>Categoria</label>
+              <input class="inp" id="nCat" placeholder="ex: importantes" list="catList" autocomplete="off">
+              <datalist id="catList"></datalist>
+            </div>
+            <div class="field">
+              <label>Texto a destacar</label>
+              <input class="inp" id="nText" placeholder="ex: urgente">
+            </div>
+          </div>
+
+          <label class="rx-toggle">
+            <input type="checkbox" id="nRegex">
+            <div class="rx-track"><div class="rx-thumb"></div></div>
+            Expressão regular (regex)
+          </label>
+          <div class="rx-hint" id="nRegexHint">Dica: use <code style="color:var(--accent)">(?i)</code> para case-insensitive dentro do padrão. Ex: <code style="color:var(--accent)">\d{3}-\d{4}</code></div>
+
+          <div class="palette-label">Estilo de cor</div>
+          <div class="palette" id="nPalette"><!-- gerado por JS --></div>
+
+          <div class="preview-wrap">
+            <div class="preview-note">pré-visualização</div>
+            <span class="preview-chip" id="nPreview">texto exemplo</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-pri" id="addBtn">Adicionar</button>
+            <button class="btn" id="clearBtn">Limpar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista -->
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Destaques configurados</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="hlCount" style="font-size:11px;color:var(--muted)"></span>
+            <button class="btn btn-sm" id="expandAllBtn">expandir tudo</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="cat-list" id="hlList"></div>
+        </div>
+      </div>
+
+    </div><!-- /highlights -->
+
+    <!-- ─ Configurações ───────────────────────────────────────────────────── -->
+    <div class="tab" id="tab-settings">
+
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Aparência</span></div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <h4>Tema</h4>
+            <p>Escolha entre modo escuro e claro</p>
+          </div>
+          <div class="theme-switch">
+            <button class="th-opt active" data-th="dark">🌙 Escuro</button>
+            <button class="th-opt" data-th="light">☀ Claro</button>
+          </div>
+        </div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <h4>Animação de destaque</h4>
+            <p>Pulso suave ao marcar texto recém-carregado</p>
+          </div>
+          <label class="sw"><input type="checkbox" id="sAnim" checked><div class="sw-tr"></div><div class="sw-th"></div></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Comportamento da busca</span></div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <h4>Ativar destaques</h4>
+            <p>Liga e desliga todos os destaques globalmente</p>
+          </div>
+          <label class="sw"><input type="checkbox" id="sEnabled" checked><div class="sw-tr"></div><div class="sw-th"></div></label>
+        </div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <h4>Sensível a maiúsculas</h4>
+            <p>"Urgente" e "urgente" serão tratados como diferentes</p>
+          </div>
+          <label class="sw"><input type="checkbox" id="sCase"><div class="sw-tr"></div><div class="sw-th"></div></label>
+        </div>
+
+        <div class="set-row">
+          <div class="set-info">
+            <h4>Apenas palavras completas</h4>
+            <p>"urgente" não marcará "urgentemente"</p>
+          </div>
+          <label class="sw"><input type="checkbox" id="sWhole"><div class="sw-tr"></div><div class="sw-th"></div></label>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <h4>⚠ Zona de perigo</h4>
+        <p>Restaura todos os destaques e configurações para o padrão de fábrica. Esta ação é irreversível.</p>
+        <button class="btn btn-danger" id="resetBtn">Restaurar padrões de fábrica</button>
+      </div>
+    </div><!-- /settings -->
+
+    <!-- ─ Importar / Exportar ─────────────────────────────────────────────── -->
+    <div class="tab" id="tab-importexport">
+      <div class="io-grid">
+
+        <div class="io-card">
+          <div class="io-title">⬇ Exportar</div>
+          <div class="io-desc">Salve seus destaques em arquivo para backup ou compartilhamento com colegas.</div>
+          <div class="io-actions">
+            <button class="btn btn-pri" id="expCsvBtn">Exportar CSV</button>
+            <button class="btn" id="expJsonBtn">Exportar JSON (backup completo)</button>
+          </div>
+        </div>
+
+        <div class="io-card">
+          <div class="io-title">⬆ Importar</div>
+          <div class="io-desc">Importe de um arquivo CSV ou JSON. Duplicatas (mesmo texto) são ignoradas automaticamente.</div>
+          <div class="io-actions">
+            <button class="btn btn-pri" id="impCsvBtn">Importar CSV</button>
+            <button class="btn" id="impJsonBtn">Importar JSON</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="card-hd"><span class="card-title">Formato CSV esperado</span></div>
+        <div class="card-body">
+          <code style="font-size:11px;color:var(--accent);line-height:2">
+            categoria,texto,cor_texto,cor_fundo,cor_borda<br>
+            importantes,urgente,#dc2626,#fef2f2,#fca5a5<br>
+            positivos,aprovado,#16a34a,#f0fdf4,#86efac
+          </code>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px">As colunas de cor são opcionais — se omitidas, será usada uma cor padrão.</p>
+        </div>
+      </div>
+
+      <input type="file" id="csvFile" accept=".csv" style="display:none">
+      <input type="file" id="jsonFile" accept=".json" style="display:none">
+    </div><!-- /importexport -->
+
+  </div><!-- /content -->
+</main>
+</div><!-- /app -->
+
+<!-- Modal de edição de destaque -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>Editar destaque</h3>
+    <p>Altere o texto, categoria ou estilo de cor.</p>
+    <input type="hidden" id="eId">
+    <input type="hidden" id="eOldCat">
+    <div class="field" style="margin-bottom:12px">
+      <label>Categoria</label>
+      <input class="inp" id="eCat" list="catList" autocomplete="off">
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Texto</label>
+      <input class="inp" id="eText">
+    </div>
+    <label class="rx-toggle" style="margin-bottom:10px">
+      <input type="checkbox" id="eRegex">
+      <div class="rx-track"><div class="rx-thumb"></div></div>
+      Expressão regular (regex)
+    </label>
+
+    <div class="palette-label">Estilo de cor</div>
+    <div class="palette" id="ePalette" style="margin-bottom:12px"></div>
+    <div class="preview-wrap" style="margin-bottom:14px">
+      <div class="preview-note">pré-visualização</div>
+      <span class="preview-chip" id="ePreview">texto</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelEditBtn">Cancelar</button>
+      <button class="btn btn-pri" id="saveEditBtn">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"><span id="toastIcon">✓</span><span id="toastMsg"></span></div>
+
+<script src="options.js"></script>
+</body>
+</html>
